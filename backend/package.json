@@ -1,0 +1,19 @@
+{
+  "name": "checkout-trace-backend",
+  "private": true,
+  "type": "commonjs",
+  "description": "OpenTelemetry-only backend (no Sentry SDK): a GraphQL gateway and a payments service, exporting OTLP traces.",
+  "scripts": {
+    "gateway": "node --require @opentelemetry/auto-instrumentations-node/register gateway/server.js",
+    "payments": "node --require @opentelemetry/auto-instrumentations-node/register payments/server.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.5.3",
+    "@as-integrations/express5": "^1.1.2",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.83.1",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "graphql": "^16.11.0"
+  }
+}

@@ -1,0 +1,25 @@
+query Campaigns {
+  campaigns {
+    id
+    title
+    goal
+    raised
+  }
+}
+
+query Campaign($id: ID!) {
+  campaign(id: $id) {
+    id
+    title
+    goal
+    raised
+  }
+}
+
+mutation Donate($campaignId: ID!, $amount: Int!) {
+  donate(campaignId: $campaignId, amount: $amount) {
+    id
+    status
+    amount
+  }
+}

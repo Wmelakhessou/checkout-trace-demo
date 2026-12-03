@@ -1,0 +1,29 @@
+{
+  "schemaNamespace" : "CheckoutAPI",
+  "input" : {
+    "operationSearchPaths" : [
+      "./graphql/**/*.graphql"
+    ],
+    "schemaSearchPaths" : [
+      "./graphql/schema.graphqls"
+    ]
+  },
+  "output" : {
+    "testMocks" : {
+      "none" : {
+      }
+    },
+    "schemaTypes" : {
+      "path" : "./CheckoutTrace/Generated",
+      "moduleType" : {
+        "embeddedInTarget" : {
+          "name" : "CheckoutTrace"
+        }
+      }
+    },
+    "operations" : {
+      "inSchemaModule" : {
+      }
+    }
+  }
+}

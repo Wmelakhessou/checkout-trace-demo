@@ -1,0 +1,14 @@
+// Local endpoints. The iOS Simulator reaches the Mac's localhost directly.
+// In xcconfig files "//" starts a comment, so URLs use "/$()/".
+GRAPHQL_URL = http:/$()/localhost:4000/graphql
+// 127.0.0.1, not localhost: the Vite dev server listens on IPv4 only, and WebKit
+// tries ::1 first for "localhost", which stalls the first page load.
+CHECKOUT_URL = http:/$()/127.0.0.1:5173/
+
+// Where a trace ID opens in the backend tracing tool. {traceId} is replaced.
+// Jaeger locally; use your Coralogix (or other OTel backend) trace URL in production.
+BACKEND_TRACE_URL_TEMPLATE = http:/$()/localhost:16686/trace/{traceId}
+
+// The DSN lives in Secrets.xcconfig (git-ignored). Copy Secrets.example.xcconfig.
+SENTRY_DSN =
+#include? "Secrets.xcconfig"

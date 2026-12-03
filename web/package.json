@@ -1,0 +1,17 @@
+{
+  "name": "checkout-webview",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Checkout page loaded inside the native app's WebView. Instrumented with the Sentry Browser SDK.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@sentry/browser": "^11.22.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

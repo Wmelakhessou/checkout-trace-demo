@@ -1,0 +1,519 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		007B2BCF1B86B19AB9082130 /* Campaign.graphql.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61948EF6D2E5E25CBAF531F /* Campaign.graphql.swift */; };
+		01613C8EED4D508B6580E7A5 /* SentryGraphQLErrorInterceptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42C0D1B5336032BF478A0A5 /* SentryGraphQLErrorInterceptor.swift */; };
+		06692B8440DD1D7A2568E12F /* NativePaymentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B554690FC148D35607EEC9FF /* NativePaymentView.swift */; };
+		066EADCAE23121A7CC74DAE1 /* Query.graphql.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DC53D8C409EFA4A0061135A /* Query.graphql.swift */; };
+		20C5A1D9171320633A826F25 /* Network.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81709E506738DBBB45AC4D0A /* Network.swift */; };
+		228059CC142C3A20665485EE /* Donation.graphql.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC460F0DDA8EB157B94A2D96 /* Donation.graphql.swift */; };
+		45AB3FC4F1DB8F7D7194BAB0 /* CampaignQuery.graphql.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00519DD709C64E6D58B21D45 /* CampaignQuery.graphql.swift */; };
+		4AFFD4078E5B7B6A7D119157 /* SentrySetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4D85B012CE23B4B53AFC6EA /* SentrySetup.swift */; };
+		4B59B75FB271D498E6151E1A /* Mutation.graphql.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7185E58CC4A49D9CC27EB8 /* Mutation.graphql.swift */; };
+		501928D41F51E571CE8440FC /* ID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 781F0E2B2E1FEA746B35DEBD /* ID.swift */; };
+		54F4FC4BC62AC38D44730E38 /* DonateMutation.graphql.swift in Sources */ = {isa = PBXBuildFile; fileRef = C46C3A5F073B78B07130C713 /* DonateMutation.graphql.swift */; };
+		58BEDF12F39A423D7875A778 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B668B54D3E961DFC1018754 /* SettingsView.swift */; };
+		6269DD707682291BB40FC81B /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = FF83FBEA61ADF79A353BA930 /* Apollo */; };
+		6C416092CB6AA43F37A768F7 /* ReplayConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87C4F81E05519D1A867B263 /* ReplayConsent.swift */; };
+		793FBBA592DAA311B8F69BC0 /* SchemaConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41C306667D32CB900F080DCC /* SchemaConfiguration.swift */; };
+		880F50D5FFC2650D8A7E0409 /* CampaignsQuery.graphql.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1737F5D6068393E9E8A63646 /* CampaignsQuery.graphql.swift */; };
+		8DDF4CB5AE7A5273491E8063 /* CampaignViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 369420D1DBA66F209136A76D /* CampaignViews.swift */; };
+		AB778795CA2AC17A778BC507 /* WebCheckoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4384C791A6400D421917DA6 /* WebCheckoutView.swift */; };
+		CD1578F6359FF37B39C8A5EA /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C8F30A39E4FC9E98A7160B4 /* RootView.swift */; };
+		CFA7BC9350F6D5B4B2D9FC10 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5AAE59FBD5BD8A0F0D27B9A /* AppConfig.swift */; };
+		F0879EEFD4EB16B4BCB086F1 /* CheckoutAPI.graphql.swift in Sources */ = {isa = PBXBuildFile; fileRef = 883BEA5ABFB130BF547F280A /* CheckoutAPI.graphql.swift */; };
+		F3BC15E1C8BD477E4BEDE34B /* SentrySPM in Frameworks */ = {isa = PBXBuildFile; productRef = 8A01D12893E0F8CE90A8C476 /* SentrySPM */; };
+		F40EA1F95439BACE604E5547 /* SchemaMetadata.graphql.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D7E0E0E2EE11309B101B640 /* SchemaMetadata.graphql.swift */; };
+		F56E9FC0ED5D40BB9BCFB9C0 /* CheckoutTraceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 638CD67E1CB1FB2CADDFA536 /* CheckoutTraceApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00519DD709C64E6D58B21D45 /* CampaignQuery.graphql.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CampaignQuery.graphql.swift; sourceTree = "<group>"; };
+		1737F5D6068393E9E8A63646 /* CampaignsQuery.graphql.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CampaignsQuery.graphql.swift; sourceTree = "<group>"; };
+		1F7185E58CC4A49D9CC27EB8 /* Mutation.graphql.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mutation.graphql.swift; sourceTree = "<group>"; };
+		369420D1DBA66F209136A76D /* CampaignViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CampaignViews.swift; sourceTree = "<group>"; };
+		41C306667D32CB900F080DCC /* SchemaConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemaConfiguration.swift; sourceTree = "<group>"; };
+		4B668B54D3E961DFC1018754 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		5AB9E1CCFA3FB0FE4E782BED /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		638CD67E1CB1FB2CADDFA536 /* CheckoutTraceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutTraceApp.swift; sourceTree = "<group>"; };
+		654C88BFB8BF91683049E4EB /* CheckoutTrace.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CheckoutTrace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C8F30A39E4FC9E98A7160B4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		781F0E2B2E1FEA746B35DEBD /* ID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ID.swift; sourceTree = "<group>"; };
+		81709E506738DBBB45AC4D0A /* Network.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Network.swift; sourceTree = "<group>"; };
+		883BEA5ABFB130BF547F280A /* CheckoutAPI.graphql.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutAPI.graphql.swift; sourceTree = "<group>"; };
+		8D7E0E0E2EE11309B101B640 /* SchemaMetadata.graphql.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemaMetadata.graphql.swift; sourceTree = "<group>"; };
+		9A084F1F28FD3DB76CFE7B7A /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		9DC53D8C409EFA4A0061135A /* Query.graphql.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Query.graphql.swift; sourceTree = "<group>"; };
+		A5AAE59FBD5BD8A0F0D27B9A /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		A61948EF6D2E5E25CBAF531F /* Campaign.graphql.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Campaign.graphql.swift; sourceTree = "<group>"; };
+		B554690FC148D35607EEC9FF /* NativePaymentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativePaymentView.swift; sourceTree = "<group>"; };
+		C46C3A5F073B78B07130C713 /* DonateMutation.graphql.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DonateMutation.graphql.swift; sourceTree = "<group>"; };
+		CC460F0DDA8EB157B94A2D96 /* Donation.graphql.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Donation.graphql.swift; sourceTree = "<group>"; };
+		D87C4F81E05519D1A867B263 /* ReplayConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplayConsent.swift; sourceTree = "<group>"; };
+		F42C0D1B5336032BF478A0A5 /* SentryGraphQLErrorInterceptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SentryGraphQLErrorInterceptor.swift; sourceTree = "<group>"; };
+		F4384C791A6400D421917DA6 /* WebCheckoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebCheckoutView.swift; sourceTree = "<group>"; };
+		F4D85B012CE23B4B53AFC6EA /* SentrySetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SentrySetup.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		03FEB5022A0F406B52804BDE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3BC15E1C8BD477E4BEDE34B /* SentrySPM in Frameworks */,
+				6269DD707682291BB40FC81B /* Apollo in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		297D9FECE49CAADB4AAA254D /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				9A084F1F28FD3DB76CFE7B7A /* App.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		3EEE03D3B78C3770C1B2AC71 /* CustomScalars */ = {
+			isa = PBXGroup;
+			children = (
+				781F0E2B2E1FEA746B35DEBD /* ID.swift */,
+			);
+			path = CustomScalars;
+			sourceTree = "<group>";
+		};
+		3F003E43733CE411BFCC018A = {
+			isa = PBXGroup;
+			children = (
+				790470D682D06303AA6B7332 /* CheckoutTrace */,
+				297D9FECE49CAADB4AAA254D /* Config */,
+				FA4696D0F81343DB0184394B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4926BF2B87392CD860234310 /* Operations */ = {
+			isa = PBXGroup;
+			children = (
+				AD3F2098D48AF4645194417D /* Mutations */,
+				90601C8F19F5061CF5CF2300 /* Queries */,
+			);
+			path = Operations;
+			sourceTree = "<group>";
+		};
+		6BB3C49EACC9AE4FEF545BF2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				369420D1DBA66F209136A76D /* CampaignViews.swift */,
+				B554690FC148D35607EEC9FF /* NativePaymentView.swift */,
+				6C8F30A39E4FC9E98A7160B4 /* RootView.swift */,
+				4B668B54D3E961DFC1018754 /* SettingsView.swift */,
+				F4384C791A6400D421917DA6 /* WebCheckoutView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		74907282790F92ED9AED1FBF /* Schema */ = {
+			isa = PBXGroup;
+			children = (
+				41C306667D32CB900F080DCC /* SchemaConfiguration.swift */,
+				8D7E0E0E2EE11309B101B640 /* SchemaMetadata.graphql.swift */,
+				3EEE03D3B78C3770C1B2AC71 /* CustomScalars */,
+				8C8B52B896DE662E7994B60D /* Objects */,
+			);
+			path = Schema;
+			sourceTree = "<group>";
+		};
+		790470D682D06303AA6B7332 /* CheckoutTrace */ = {
+			isa = PBXGroup;
+			children = (
+				5AB9E1CCFA3FB0FE4E782BED /* Info.plist */,
+				A1B9BF547985DEB64D6AF3DF /* App */,
+				C370BFF35A1EB66A8F34468B /* Generated */,
+				908A712C91646146E5A08847 /* Network */,
+				6BB3C49EACC9AE4FEF545BF2 /* Views */,
+			);
+			path = CheckoutTrace;
+			sourceTree = "<group>";
+		};
+		8C8B52B896DE662E7994B60D /* Objects */ = {
+			isa = PBXGroup;
+			children = (
+				A61948EF6D2E5E25CBAF531F /* Campaign.graphql.swift */,
+				CC460F0DDA8EB157B94A2D96 /* Donation.graphql.swift */,
+				1F7185E58CC4A49D9CC27EB8 /* Mutation.graphql.swift */,
+				9DC53D8C409EFA4A0061135A /* Query.graphql.swift */,
+			);
+			path = Objects;
+			sourceTree = "<group>";
+		};
+		90601C8F19F5061CF5CF2300 /* Queries */ = {
+			isa = PBXGroup;
+			children = (
+				00519DD709C64E6D58B21D45 /* CampaignQuery.graphql.swift */,
+				1737F5D6068393E9E8A63646 /* CampaignsQuery.graphql.swift */,
+			);
+			path = Queries;
+			sourceTree = "<group>";
+		};
+		908A712C91646146E5A08847 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				81709E506738DBBB45AC4D0A /* Network.swift */,
+				F42C0D1B5336032BF478A0A5 /* SentryGraphQLErrorInterceptor.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		A1B9BF547985DEB64D6AF3DF /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A5AAE59FBD5BD8A0F0D27B9A /* AppConfig.swift */,
+				638CD67E1CB1FB2CADDFA536 /* CheckoutTraceApp.swift */,
+				D87C4F81E05519D1A867B263 /* ReplayConsent.swift */,
+				F4D85B012CE23B4B53AFC6EA /* SentrySetup.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AD3F2098D48AF4645194417D /* Mutations */ = {
+			isa = PBXGroup;
+			children = (
+				C46C3A5F073B78B07130C713 /* DonateMutation.graphql.swift */,
+			);
+			path = Mutations;
+			sourceTree = "<group>";
+		};
+		C370BFF35A1EB66A8F34468B /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				883BEA5ABFB130BF547F280A /* CheckoutAPI.graphql.swift */,
+				4926BF2B87392CD860234310 /* Operations */,
+				74907282790F92ED9AED1FBF /* Schema */,
+			);
+			path = Generated;
+			sourceTree = "<group>";
+		};
+		FA4696D0F81343DB0184394B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				654C88BFB8BF91683049E4EB /* CheckoutTrace.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		420293E552A35EC2707E45B5 /* CheckoutTrace */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 258174F738A3392B44895C0B /* Build configuration list for PBXNativeTarget "CheckoutTrace" */;
+			buildPhases = (
+				EF27BF882C4C7E980F4601D6 /* Sources */,
+				03FEB5022A0F406B52804BDE /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CheckoutTrace;
+			packageProductDependencies = (
+				8A01D12893E0F8CE90A8C476 /* SentrySPM */,
+				FF83FBEA61ADF79A353BA930 /* Apollo */,
+			);
+			productName = CheckoutTrace;
+			productReference = 654C88BFB8BF91683049E4EB /* CheckoutTrace.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D3CF9CDA961C807D20EF0690 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 003243FB177EA08DB129EF59 /* Build configuration list for PBXProject "CheckoutTrace" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3F003E43733CE411BFCC018A;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C369078D11FF57B8FA34F4DD /* XCRemoteSwiftPackageReference "apollo-ios" */,
+				F1369594A2F2951B72696CAA /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FA4696D0F81343DB0184394B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				420293E552A35EC2707E45B5 /* CheckoutTrace */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EF27BF882C4C7E980F4601D6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CFA7BC9350F6D5B4B2D9FC10 /* AppConfig.swift in Sources */,
+				007B2BCF1B86B19AB9082130 /* Campaign.graphql.swift in Sources */,
+				45AB3FC4F1DB8F7D7194BAB0 /* CampaignQuery.graphql.swift in Sources */,
+				8DDF4CB5AE7A5273491E8063 /* CampaignViews.swift in Sources */,
+				880F50D5FFC2650D8A7E0409 /* CampaignsQuery.graphql.swift in Sources */,
+				F0879EEFD4EB16B4BCB086F1 /* CheckoutAPI.graphql.swift in Sources */,
+				F56E9FC0ED5D40BB9BCFB9C0 /* CheckoutTraceApp.swift in Sources */,
+				54F4FC4BC62AC38D44730E38 /* DonateMutation.graphql.swift in Sources */,
+				228059CC142C3A20665485EE /* Donation.graphql.swift in Sources */,
+				501928D41F51E571CE8440FC /* ID.swift in Sources */,
+				4B59B75FB271D498E6151E1A /* Mutation.graphql.swift in Sources */,
+				06692B8440DD1D7A2568E12F /* NativePaymentView.swift in Sources */,
+				20C5A1D9171320633A826F25 /* Network.swift in Sources */,
+				066EADCAE23121A7CC74DAE1 /* Query.graphql.swift in Sources */,
+				6C416092CB6AA43F37A768F7 /* ReplayConsent.swift in Sources */,
+				CD1578F6359FF37B39C8A5EA /* RootView.swift in Sources */,
+				793FBBA592DAA311B8F69BC0 /* SchemaConfiguration.swift in Sources */,
+				F40EA1F95439BACE604E5547 /* SchemaMetadata.graphql.swift in Sources */,
+				01613C8EED4D508B6580E7A5 /* SentryGraphQLErrorInterceptor.swift in Sources */,
+				4AFFD4078E5B7B6A7D119157 /* SentrySetup.swift in Sources */,
+				58BEDF12F39A423D7875A778 /* SettingsView.swift in Sources */,
+				AB778795CA2AC17A778BC507 /* WebCheckoutView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		11980F71F350D25C4780A491 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		29DF8C59EFD2C4646DEBEC5F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B1A1D2102611C1C7FD897F71 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9A084F1F28FD3DB76CFE7B7A /* App.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CheckoutTrace/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.sentry.demo.checkouttrace;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C4DAF4A16447F480A7D04A46 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9A084F1F28FD3DB76CFE7B7A /* App.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CheckoutTrace/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.sentry.demo.checkouttrace;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		003243FB177EA08DB129EF59 /* Build configuration list for PBXProject "CheckoutTrace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				11980F71F350D25C4780A491 /* Debug */,
+				29DF8C59EFD2C4646DEBEC5F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		258174F738A3392B44895C0B /* Build configuration list for PBXNativeTarget "CheckoutTrace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1A1D2102611C1C7FD897F71 /* Debug */,
+				C4DAF4A16447F480A7D04A46 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C369078D11FF57B8FA34F4DD /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apollographql/apollo-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.6.0;
+			};
+		};
+		F1369594A2F2951B72696CAA /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.36.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8A01D12893E0F8CE90A8C476 /* SentrySPM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1369594A2F2951B72696CAA /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = SentrySPM;
+		};
+		FF83FBEA61ADF79A353BA930 /* Apollo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C369078D11FF57B8FA34F4DD /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = Apollo;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D3CF9CDA961C807D20EF0690 /* Project object */;
+}

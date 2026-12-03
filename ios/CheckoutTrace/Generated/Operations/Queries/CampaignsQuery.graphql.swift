@@ -1,0 +1,58 @@
+// @generated
+// This file was automatically generated and should not be edited.
+
+@_exported import ApolloAPI
+@_spi(Execution) @_spi(Unsafe) import ApolloAPI
+
+extension CheckoutAPI {
+  nonisolated struct CampaignsQuery: GraphQLQuery {
+    static let operationName: String = "Campaigns"
+    static let operationDocument: ApolloAPI.OperationDocument = .init(
+      definition: .init(
+        #"query Campaigns { campaigns { __typename id title goal raised } }"#
+      ))
+
+    public init() {}
+
+    nonisolated struct Data: CheckoutAPI.SelectionSet {
+      let __data: DataDict
+      init(_dataDict: DataDict) { __data = _dataDict }
+
+      static var __parentType: any ApolloAPI.ParentType { CheckoutAPI.Objects.Query }
+      static var __selections: [ApolloAPI.Selection] { [
+        .field("campaigns", [Campaign].self),
+      ] }
+      static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
+        CampaignsQuery.Data.self
+      ] }
+
+      var campaigns: [Campaign] { __data["campaigns"] }
+
+      /// Campaign
+      ///
+      /// Parent Type: `Campaign`
+      nonisolated struct Campaign: CheckoutAPI.SelectionSet {
+        let __data: DataDict
+        init(_dataDict: DataDict) { __data = _dataDict }
+
+        static var __parentType: any ApolloAPI.ParentType { CheckoutAPI.Objects.Campaign }
+        static var __selections: [ApolloAPI.Selection] { [
+          .field("__typename", String.self),
+          .field("id", CheckoutAPI.ID.self),
+          .field("title", String.self),
+          .field("goal", Int.self),
+          .field("raised", Int.self),
+        ] }
+        static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
+          CampaignsQuery.Data.Campaign.self
+        ] }
+
+        var id: CheckoutAPI.ID { __data["id"] }
+        var title: String { __data["title"] }
+        var goal: Int { __data["goal"] }
+        var raised: Int { __data["raised"] }
+      }
+    }
+  }
+
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout</title>
+    <style>
+      :root { font-family: -apple-system, system-ui, sans-serif; color: #1d1d1f; background: #f5f5f7; }
+      body { margin: 0; padding: 16px; }
+      .card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      .muted { color: #6e6e73; font-size: 14px; }
+      .bar { height: 8px; background: #e5e5ea; border-radius: 4px; overflow: hidden; margin: 10px 0 4px; }
+      .bar > div { height: 100%; background: #2e7d32; }
+      label { display: block; font-size: 14px; margin: 10px 0 4px; }
+      input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; border: 1px solid #d2d2d7; border-radius: 8px; }
+      button { width: 100%; padding: 12px; font-size: 16px; border: 0; border-radius: 10px; margin-top: 8px; background: #2e7d32; color: #fff; }
+      button.secondary { background: #e5e5ea; color: #1d1d1f; }
+      #consent { display: none; }
+      #result { white-space: pre-wrap; font-size: 14px; }
+      .ok { color: #2e7d32; } .bad { color: #c62828; }
+      .trace { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="consent">
+      <p class="sentry-unmask">Allow anonymous session recording to help us fix checkout problems?</p>
+      <button id="consent-yes" class="sentry-unmask">Allow</button>
+      <button id="consent-no" class="secondary sentry-unmask">No thanks</button>
+    </div>
+
+    <div class="card">
+      <h1 id="title">Loading…</h1>
+      <div class="bar"><div id="progress" style="width:0"></div></div>
+      <div class="muted" id="raised"></div>
+    </div>
+
+    <div class="card">
+      <label for="amount" class="sentry-unmask">Donation amount (USD)</label>
+      <input id="amount" type="number" value="50" inputmode="numeric" />
+      <label for="card" class="sentry-unmask">Card number</label>
+      <input id="card" type="text" value="4242 4242 4242 4242" autocomplete="cc-number" />
+      <button id="donate" class="sentry-unmask">Donate</button>
+      <button id="donate-declined" class="secondary sentry-unmask">Donate $5,000 (gets declined)</button>
+      <button id="missing" class="secondary sentry-unmask">Load a campaign that doesn't exist</button>
+      <button id="js-error" class="secondary sentry-unmask">Throw a JavaScript error</button>
+    </div>
+
+    <div class="card">
+      <div id="result" class="muted">Nothing yet.</div>
+      <div class="muted sentry-unmask" style="margin-top:8px">Trace ID</div>
+      <div class="trace sentry-unmask" id="trace-id"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
