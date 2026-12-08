@@ -4,6 +4,7 @@ A prototype that traces a mobile checkout end to end with Sentry on the client a
 
 ```
 SwiftUI app (Sentry Cocoa)  ──webViewTracing──▶  checkout page in WKWebView (Sentry Browser SDK + Replay)
+Compose app (Sentry Android) ─addTracePropagation─▶  same page in an Android WebView (AndroidView)
    │ traceparent + sentry-trace                         │ traceparent
    └───────────────────────┬────────────────────────────┘
                            ▼
@@ -37,6 +38,27 @@ cd ios && cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig && xcodegen
 
 Set the iOS project DSN in `Secrets.xcconfig`. After you change `graphql/*.graphql`, regenerate the Apollo code with `../.tools/bin/apollo-ios-cli generate`.
 
+### Android (Jetpack Compose)
+
+Prereqs: JDK 17, the Android SDK and an emulator (Android Studio, or Homebrew `openjdk@17` + `android-commandlinetools`).
+
+The Android WebView only receives the app's trace on HTTPS pages, so the checkout page runs on a second, HTTPS dev server. It proxies `/graphql` to the gateway, because an HTTPS page can't call the HTTP gateway.
+
+```bash
+cd web && mkdir -p .cert && openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" -keyout .cert/localhost-key.pem -out .cert/localhost.pem
+```
+```bash
+cd web && HTTPS=1 VITE_GRAPHQL_URL=https://localhost:5443/graphql npx vite --host 127.0.0.1 --port 5443 --strictPort --bypass-lock
+```
+```bash
+adb reverse tcp:4000 tcp:4000 && adb reverse tcp:5443 tcp:5443   # the emulator's localhost is now the Mac
+```
+```bash
+cd android && cp secrets.example.properties secrets.properties && ./gradlew installDebug   # set SENTRY_DSN (Android project)
+```
+
+The debug build accepts the self-signed certificate for `localhost` only (`WebCheckoutScreen.kt`). A real checkout host has a valid certificate and needs none of this.
+
 ## What each piece shows
 
 | Ask | Where |
@@ -48,6 +70,10 @@ Set the iOS project DSN in `Secrets.xcconfig`. After you change `graphql/*.graph
 | Backend span marked as an error despite the 200 | `backend/gateway/server.js` (`otelErrorPlugin`) |
 | Replay only after consent | `ios/.../ReplayConsent.swift` (sample rates 0, `SentrySDK.replay.start()`), `web/src/sentry.js` (`addIntegration` on consent) |
 | SwiftUI masking near payment | `NativePaymentView.swift` (`sentryReplayMask/Unmask`, `pauseTouchTracking`) |
+| Android: `traceparent` to the backend | `android/.../SentrySetup.kt` (`isPropagateTraceparent`, `tracePropagationTargets`) |
+| Android: native → WebView (Compose `AndroidView`) | `options.webViewTracing.allowedHosts` + `SentryWebViewTracing.addTracePropagation(webView)` before `loadUrl` in `WebCheckoutScreen.kt` |
+| Android: GraphQL errors returned as HTTP 200 | Apollo Kotlin 5 + `sentryTracing()` (built in). `GraphQLErrorGrouping` in `SentrySetup.kt` splits issues by error code |
+| Android: replay only after consent | `ReplayConsent.kt` (sample rates 0, `Sentry.replay().start()`), Compose `Modifier.sentryReplayMask()` on card fields |
 
 ## Results (Dec 3, 2026)
 
@@ -68,6 +94,28 @@ The backend spans' parents are the WebView's `http.client` span IDs, so the thre
 **HTTP 200 GraphQL errors become Sentry issues** on iOS (`CHECKOUT-IOS-1`) and on web (`CHECKOUT-WEBVIEW-1/2`), grouped by operation + error code.
 
 **Replays:** native and WebView replays are separate recordings. Each replay lists its trace IDs, which is the hook for finding a session in the backend tool.
+
+### Android (Dec 8, 2026, Sentry Android 8.67.0, Apollo Kotlin 5.2, Android 15 emulator)
+
+Web checkout, trace `fa69be8c2c39443683dd7bd5b060c406`:
+
+```
+Sentry (checkout-android)  Web checkout                 ui.checkout   span 55646c66386240ac  <- Compose screen, before loadUrl
+Sentry (checkout-webview)  ├─ Pageload                  pageload      parent 55646c66386240ac
+                           │  └─ POST /graphql          http.client   span ab2240ea32087658
+                           └─ checkout.donate           ui.action     parent 55646c66386240ac
+                              └─ POST /graphql          http.client   span 8d9c61185370af2f
+Jaeger (OTel)              POST /graphql   parent ab2240ea32087658   (checkout-gateway)
+                           POST /graphql   parent 8d9c61185370af2f   (checkout-gateway -> checkout-payments, ERROR PAYMENT_DECLINED)
+```
+
+Native donate, trace `5b2d3db6df5c42a59aab43f134073781`: `Native donate` → Apollo `mutation Donate` (span `02ee3ce02fd94e5a`) → Jaeger `POST /graphql` with parent `02ee3ce02fd94e5a`.
+
+- **GraphQL errors with HTTP 200:** the Apollo integration reported both without custom code: `CHECKOUT-ANDROID-1` (Donate, `PAYMENT_DECLINED`) and `CHECKOUT-ANDROID-2` (Campaign, `CAMPAIGN_NOT_FOUND`). Out of the box it groups by operation name, type and status code. `GraphQLErrorGrouping` adds the error code to the fingerprint and as the `graphql.error_code` tag.
+- **Backend link:** `backend.trace_url` tag and `backend_trace` context on errors and transactions (`beforeSend` / `beforeSendTransaction`).
+- **Replays:** two, linked by trace: native `8dea0aa6…` (checkout-android) and web `1c6dc7f8…` (checkout-webview) both list trace `fa69be8c…`. The Android SDK masks the whole WebView in the native replay by default.
+
+Differences from iOS: the WebView needs one `addTracePropagation(webView)` call before `loadUrl` (iOS injects automatically), the `androidx.webkit` dependency, and an HTTPS page. Start a transaction before loading the page: without an active span, the injected trace has no sampling decision, and requests send `traceparent …-00`.
 
 ## From Sentry to the backend trace
 

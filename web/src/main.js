@@ -20,7 +20,8 @@ if (consent === 'granted') {
 // --- Native bridge -----------------------------------------------------------
 // Tell the native app the checkout finished, so it can close the WebView.
 function notifyNative(message) {
-  window.webkit?.messageHandlers?.checkout?.postMessage(message);
+  window.webkit?.messageHandlers?.checkout?.postMessage(message); // iOS (WKScriptMessageHandler)
+  window.CheckoutAndroid?.postMessage(JSON.stringify(message)); // Android (addJavascriptInterface)
 }
 
 // --- UI ------------------------------------------------------------------------

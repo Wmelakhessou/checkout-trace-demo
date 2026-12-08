@@ -1,0 +1,22 @@
+type Campaign {
+  id: ID!
+  title: String!
+  goal: Int!
+  raised: Int!
+}
+
+type Donation {
+  id: ID!
+  campaignId: ID!
+  amount: Int!
+  status: String!
+}
+
+type Query {
+  campaigns: [Campaign!]!
+  campaign(id: ID!): Campaign
+}
+
+type Mutation {
+  donate(campaignId: ID!, amount: Int!): Donation
+}
